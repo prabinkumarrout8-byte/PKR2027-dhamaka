@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 System Prompt</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Courier New', monospace; }
+    body {
+      margin: 0; height: 100vh; background: #05070a; color: #00ff88;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .terminal { width: 90%; max-width: 420px; font-size: 14px; line-height: 1.6; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal {
+      width: 100%; max-width: 360px; background: #11161d; border: 1px solid #ff3b30;
+      border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 0 25px rgba(255,59,48,0.35);
+    }
+    .modal h2 { color: #ff453a; margin-top: 0; font-size: 20px; }
+    .modal p { color: #d1d5db; font-size: 14px; font-family: sans-serif; }
+    .btns { display: flex; gap: 12px; justify-content: center; margin-top: 22px; position: relative; height: 46px; }
+    button {
+      padding: 12px 22px; border: none; border-radius: 8px; font-weight: bold;
+      font-size: 14px; cursor: pointer; font-family: sans-serif;
+    }
+    #acceptBtn { background: #00c853; color: #000; }
+    #rejectBtn { background: #ff3b30; color: #fff; position: relative; transition: 0.15s; }
+    .reveal { display: none; text-align: center; padding: 24px; font-family: sans-serif; }
+    .reveal h1 { color: #00ff88; font-size: 26px; }
+    .reveal p { color: #e5e7eb; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="terminal" id="terminal"></div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h2>⚠️ SYSTEM PROMPT</h2>
+      <p><strong>2026 Cache Audit Complete.</strong><br>Overthinking & late-night reels detected.<br><br>Ready to reboot your ID for <strong>2027</strong>?</p>
+      <div class="btns">
+        <button id="acceptBtn" onclick="acceptReboot()">ACCEPT</button>
+        <button id="rejectBtn" onmouseover="runAway()" onclick="runAway()">REJECT</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <h1>🎉 HAPPY NEW YEAR 2027!</h1>
+    <p>Relax dost, kuch hack nahi hua hai 😂<br>Bas tumhara 2027 reboot confirm ho gaya!</p>
+    <p style="color:#9ca3af; font-size:13px; margin-top:20px;">Screenshot leke story pe tag karo!</p>
+  </div>
+
+  <script>
+    const lines = [
+      "> Initializing 2027 protocol...",
+      "> Connecting to device browser...",
+      "> Scanning 2026 memories cache...",
+      "> WARNING: High cringe levels found.",
+      "> Prompting user action..."
+    ];
+    let i = 0;
+    const term = document.getElementById("terminal");
+    function typeLine() {
+      if (i < lines.length) {
+        term.innerHTML += lines[i] + "<br>";
+        i++;
+        setTimeout(typeLine, 650);
+      } else {
+        setTimeout(() => {
+          term.style.display = "none";
+          document.getElementById("modalBg").style.display = "flex";
+          if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+        }, 600);
+      }
+    }
+    typeLine();
+
+    function runAway() {
+      const btn = document.getElementById("rejectBtn");
+      const x = (Math.random() - 0.5) * 180;
+      const y = (Math.random() - 0.5) * 120;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      if (navigator.vibrate) navigator.vibrate(50);
+    }
+
+    function acceptReboot() {
+      if (navigator.vibrate) navigator.vibrate([100, 50, 200]);
+      document.getElementById("modalBg").style.display = "none";
+      document.getElementById("reveal").style.display = "block";
+    }
+  </script>
+</body>
+</html>
